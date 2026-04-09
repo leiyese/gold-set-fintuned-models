@@ -1,0 +1,57 @@
+protocol_version: 1
+objective: >
+  Reproducible, contamination-aware comparison of baseline and candidate coding models
+  for a CLI programming workflow.
+run_invariants:
+  - identical task manifest and hidden tests for compared runs
+  - identical run_config (timeouts, ks, retries, seed)
+  - deterministic seed set before execution
+  - all artifacts persisted per run (summary, per-task, per-sample, applied files)
+evaluation_steps:
+  - step: freeze_inputs
+    details:
+      - pin manifest version
+      - pin run_config snapshot
+      - pin submissions source
+  - step: baseline_run
+    details:
+      - run baseline model under pinned settings
+      - persist summary as baseline reference
+  - step: candidate_run
+    details:
+      - run candidate model with same settings
+      - persist summary as candidate reference
+  - step: compare
+    details:
+      - compute deltas on correctness, robustness, efficiency, and quality
+      - require no regression gates for promotion
+promotion_gates:
+  must_not_decrease:
+    - correctness.resolved_rate
+    - correctness.pass@1
+    - robustness.robust_rate
+  must_not_increase:
+    - output_quality.regression_count
+    - output_quality.syntax_violations_total
+  preferred_improvements:
+    - efficiency.mean_seconds_to_success
+    - efficiency.mean_cost_usd_per_solved_task
+reporting:
+  primary_outputs:
+    - reports/<run_id>/summary.json
+    - reports/<run_id>/task_results.jsonl
+    - reports/<run_id>/sample_outcomes.jsonl
+  uncertainty_note: >
+    For small sample counts, interpret deltas directionally and track trend over repeated runs.
+post_deployment_signals:
+  telemetry_inputs:
+    - session events for DAU/WAU
+    - suggestion acceptance events
+    - agent usage events
+    - deployment/failure/recovery events
+  metrics:
+    - adoption.daily_active_users
+    - adoption.acceptance_rate
+    - adoption.agent_adoption_rate
+    - delivery.deployment_frequency_per_day
+    - delivery.change_fail_rate

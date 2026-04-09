@@ -1,0 +1,7 @@
+{
+  "files": {
+    "solution.py": "def merge_ranges(ranges):\n    if not ranges:\n        return []\n    normalized = []\n    for start, end in ranges:\n        if start > end:\n            raise ValueError(\"invalid range\")\n        normalized.append((start, end))\n    normalized.sort()\n    out = [normalized[0]]\n    for start, end in normalized[1:]:\n        cur_start, cur_end = out[-1]\n        if start <= cur_end + 1:\n            out[-1] = (cur_start, max(cur_end, end))\n        else:\n            out.append((start, end))\n    return out\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "A02"
+}

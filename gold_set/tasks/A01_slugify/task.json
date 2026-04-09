@@ -1,0 +1,19 @@
+{
+  "task_id": "A01",
+  "tier": "A",
+  "type": "function",
+  "title": "Slugify text to URL-safe ASCII form",
+  "difficulty": "easy",
+  "prompt": "prompt.txt",
+  "seed_dir": "seed",
+  "public_test": "tests_public.py",
+  "hidden_test": "tests_hidden.py",
+  "stress_test": "tests_stress.py",
+  "reference_dir": "reference",
+  "scorer": "python_script",
+  "provenance": {
+    "origin": "curated_synthetic",
+    "created_at": "2026-04-09",
+    "contamination_safe_after": "2026-04-09"
+  }
+}

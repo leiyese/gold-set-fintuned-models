@@ -1,0 +1,7 @@
+{
+  "files": {
+    "solution.py": "def rolling_window_mean(values, window):\n    if window <= 0 or window > len(values):\n        raise ValueError(\"invalid window\")\n    out = []\n    running = sum(values[:window])\n    out.append(running / window)\n    for i in range(window, len(values)):\n        running += values[i] - values[i - window]\n        out.append(running / window)\n    return out\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "A03"
+}

@@ -1,0 +1,33 @@
+governance_version: 1
+task_pack:
+  current_manifest: gold_set/manifest.json
+  frozen_anchor_subset:
+    enabled: true
+    task_ids: [A01, A02, A03, A04, B01, C01]
+rotation_policy:
+  cadence: quarterly
+  unseen_rotation_size: 2
+  rules:
+    - keep frozen anchor unchanged for longitudinal comparability
+    - rotate only non-anchor tasks unless critical bugfix is required
+    - document all additions/removals in changelog
+versioning:
+  manifest_semver:
+    patch: test fixes or metadata clarifications
+    minor: add/remove non-anchor tasks
+    major: scoring semantics changes
+change_control:
+  required_checks:
+    - run self-check with reference submissions
+    - verify hidden tests pass for all reference solutions
+    - regenerate manifest snapshot in reports for first run after change
+  approval:
+    - at least one reviewer validates no contamination or leakage in new tasks
+contamination_controls:
+  required_metadata:
+    - provenance.origin
+    - provenance.created_at
+    - provenance.contamination_safe_after
+  guidance:
+    - avoid reusing publicly benchmarked prompts verbatim
+    - prefer fresh or transformed problem statements

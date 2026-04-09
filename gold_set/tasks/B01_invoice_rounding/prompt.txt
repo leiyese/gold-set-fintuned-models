@@ -1,0 +1,4 @@
+Fix the invoice math bugs:
+- Rounding should happen at the final line level, not per unit.
+- Tax should use ROUND_HALF_UP.
+- Keep all monetary operations in Decimal.

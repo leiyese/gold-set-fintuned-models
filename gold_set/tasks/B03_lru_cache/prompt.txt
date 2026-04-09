@@ -1,0 +1,4 @@
+Fix cache behavior:
+- Enforce capacity with LRU eviction.
+- `get` should refresh recency.
+- Updating existing keys should refresh recency.

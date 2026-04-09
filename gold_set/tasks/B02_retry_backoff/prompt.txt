@@ -1,0 +1,5 @@
+Fix `request_with_retry`:
+- Retry only `TransientError`.
+- `attempts` must be >= 1.
+- Exponential backoff must be capped at `max_delay`.
+- Preserve final exception behavior.

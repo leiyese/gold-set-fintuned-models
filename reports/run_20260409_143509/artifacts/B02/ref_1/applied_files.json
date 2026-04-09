@@ -1,0 +1,7 @@
+{
+  "files": {
+    "client.py": "import time\n\nclass TransientError(Exception):\n    pass\n\nclass PermanentError(Exception):\n    pass\n\ndef request_with_retry(send, attempts=3, base_delay=0.1, max_delay=1.0, sleep=time.sleep):\n    if attempts < 1:\n        raise ValueError(\"attempts must be >= 1\")\n    delay = base_delay\n    for i in range(attempts):\n        try:\n            return send()\n        except TransientError:\n            if i == attempts - 1:\n                raise\n            sleep(min(delay, max_delay))\n            delay *= 2\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "B02"
+}

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "parser.py": "def count_errors(path: str) -> int:\n    count = 0\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for line in f:\n            if \"ERROR\" in line:\n                count += 1\n    return count\n",
+    "stats.py": "from parser import count_errors\n\ndef error_ratio(path: str) -> float:\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        total = sum(1 for _ in f)\n    if total == 0:\n        return 0.0\n    return count_errors(path) / total\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "C03"
+}

@@ -1,0 +1,4 @@
+CLI-agent style task:
+- Replace full-file reads with streaming line iteration.
+- Preserve existing behavior for counting ERROR lines.
+- Keep API unchanged.

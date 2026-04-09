@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold Set Submission Entry",
+  "type": "object",
+  "required": ["task_id", "sample_id", "files"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "sample_id": { "type": "string" },
+    "files": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Relative path -> file content to overlay on the task seed snapshot."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "attempt": { "type": "integer" },
+        "elapsed_seconds": { "type": "number" },
+        "token_input": { "type": "number" },
+        "token_output": { "type": "number" },
+        "cost_usd": { "type": "number" },
+        "churn_lines": { "type": "integer" }
+      }
+    }
+  }
+}

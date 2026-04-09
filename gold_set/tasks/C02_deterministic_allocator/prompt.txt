@@ -1,0 +1,5 @@
+CLI-agent style task:
+- Fix allocator nondeterminism and accidental shard deduplication.
+- Preserve duplicate shard IDs.
+- Deterministic tie-breaker: lowest load, then lexical worker name.
+- Return each worker shard list sorted for stable output.

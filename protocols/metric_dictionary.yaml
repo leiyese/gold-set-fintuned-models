@@ -1,0 +1,27 @@
+metric_dictionary_version: 1
+correctness:
+  resolved_rate: "Fraction of tasks with at least one hidden-test passing sample."
+  pass@1: "Fraction of tasks where first evaluated sample passes hidden tests."
+  pass@k: "Expected solve probability for up to k samples, using unbiased pass@k estimator."
+robustness:
+  robust_rate: "Fraction of tasks with a passing stress-test sample."
+  flake_rate_on_resolved: "Fraction of resolved tasks that fail hidden-test reruns."
+efficiency:
+  mean_seconds_to_success: "Average elapsed seconds for the first passing sample per resolved task."
+  median_attempts_to_success: "Median number of evaluated samples needed to reach first pass."
+  mean_tokens_per_solved_task: "Average (input + output) tokens for first pass on resolved tasks."
+  mean_cost_usd_per_solved_task: "Average cost for first pass on resolved tasks."
+output_quality:
+  regression_count: "Tasks where first sample passes public tests but fails hidden tests."
+  syntax_violations_total: "Total compile/syntax failures across evaluated samples."
+  lint_violations_total: "Total lint command failures across evaluated samples (if configured)."
+  type_violations_total: "Total type-check command failures across evaluated samples (if configured)."
+  mean_rework_churn_lines_after_first_pass: "Mean churn metadata after first pass (proxy for rework)."
+product_impact:
+  adoption.daily_active_users: "Unique active users per day from telemetry."
+  adoption.weekly_active_users_latest_7d: "Unique active users in latest rolling 7-day window."
+  adoption.acceptance_rate: "Accepted suggestions / total suggestions."
+  adoption.agent_adoption_rate: "Users with agent usage / active users."
+  delivery.deployment_frequency_per_day: "Deployments divided by active deployment days."
+  delivery.change_fail_rate: "Failed deployments / total deployments."
+  delivery.median_change_lead_time_seconds: "Median commit-to-deploy lead time."

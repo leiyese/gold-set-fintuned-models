@@ -1,0 +1,16 @@
+Implement `semver_compare(a: str, b: str) -> int`.
+
+Return:
+- -1 if a < b
+-  0 if a == b
+-  1 if a > b
+
+Rules:
+- Support MAJOR.MINOR.PATCH and optional pre-release (e.g. 1.2.3-alpha.1).
+- Ignore build metadata after `+`.
+- A release version has higher precedence than its pre-release.
+- For pre-release identifiers:
+  - compare dot-separated identifiers left-to-right
+  - numeric identifiers compare numerically
+  - numeric identifiers have lower precedence than non-numeric
+  - if all equal so far, shorter identifier list has lower precedence

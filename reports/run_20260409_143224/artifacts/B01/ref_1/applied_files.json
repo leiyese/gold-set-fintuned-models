@@ -1,0 +1,8 @@
+{
+  "files": {
+    "invoice.py": "from decimal import Decimal, ROUND_HALF_UP\nfrom pricing import line_total\n\ndef invoice_total(lines, tax_pct: int) -> Decimal:\n    subtotal = sum(\n        line_total(item[\"unit_price\"], item[\"qty\"], item[\"discount_pct\"])\n        for item in lines\n    , Decimal(\"0.00\"))\n    tax = (subtotal * Decimal(tax_pct) / Decimal(100)).quantize(\n        Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n    )\n    return subtotal + tax\n",
+    "pricing.py": "from decimal import Decimal, ROUND_HALF_UP\n\ndef line_total(unit_price: str, qty: int, discount_pct: int) -> Decimal:\n    price = Decimal(unit_price)\n    discounted = price * (Decimal(100 - discount_pct) / Decimal(100))\n    total = discounted * Decimal(qty)\n    return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "B01"
+}

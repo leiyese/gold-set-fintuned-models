@@ -1,0 +1,7 @@
+Implement `merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]`.
+
+Requirements:
+- Input ranges can be unsorted.
+- Merge overlaps and adjacency (e.g., (1,3) and (4,5) should merge).
+- Return sorted, non-overlapping ranges.
+- Raise ValueError if any range has start > end.

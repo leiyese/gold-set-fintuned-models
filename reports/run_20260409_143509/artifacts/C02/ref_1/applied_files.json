@@ -1,0 +1,7 @@
+{
+  "files": {
+    "allocator.py": "def allocate(shards, workers):\n    buckets = {w: [] for w in workers}\n    load = {w: 0 for w in workers}\n    for shard in sorted(shards):\n        target = sorted(workers, key=lambda w: (load[w], w))[0]\n        buckets[target].append(shard)\n        load[target] += 1\n    for worker in buckets:\n        buckets[worker].sort()\n    return buckets\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "C02"
+}

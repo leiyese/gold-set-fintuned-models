@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goldset-cli-eval"
+version = "0.1.0"
+description = "Gold Set benchmark harness and metrics for CLI programming LLM evaluation."
+readme = "README.txt"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+goldset = "goldset.cli:main"
+
+[tool.setuptools]
+packages = ["goldset"]

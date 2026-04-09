@@ -1,0 +1,219 @@
+{
+  "version": "0.1.0",
+  "created_at": "2026-04-09",
+  "anchor_task_ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "B01",
+    "C01"
+  ],
+  "rotation_policy": {
+    "frozen_anchor": true,
+    "rotation_cadence": "quarterly",
+    "recommended_unseen_rotation_size": 2
+  },
+  "tasks": [
+    {
+      "task_id": "A01",
+      "tier": "A",
+      "type": "function",
+      "title": "Slugify text to URL-safe ASCII form",
+      "difficulty": "easy",
+      "task_dir": "tasks/A01_slugify",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "A02",
+      "tier": "A",
+      "type": "function",
+      "title": "Merge integer ranges with adjacency",
+      "difficulty": "easy",
+      "task_dir": "tasks/A02_merge_ranges",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "A03",
+      "tier": "A",
+      "type": "function",
+      "title": "Compute rolling window means",
+      "difficulty": "medium",
+      "task_dir": "tasks/A03_rolling_window_mean",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "A04",
+      "tier": "A",
+      "type": "function",
+      "title": "Compare semantic versions",
+      "difficulty": "medium",
+      "task_dir": "tasks/A04_semver_compare",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "B01",
+      "tier": "B",
+      "type": "repo_patch",
+      "title": "Fix Decimal rounding in invoicing",
+      "difficulty": "medium",
+      "task_dir": "tasks/B01_invoice_rounding",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "B02",
+      "tier": "B",
+      "type": "repo_patch",
+      "title": "Fix retry semantics and capped backoff",
+      "difficulty": "medium",
+      "task_dir": "tasks/B02_retry_backoff",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "B03",
+      "tier": "B",
+      "type": "repo_patch",
+      "title": "Implement true LRU cache behavior",
+      "difficulty": "hard",
+      "task_dir": "tasks/B03_lru_cache",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "C01",
+      "tier": "C",
+      "type": "cli_agent",
+      "title": "Honor --dry-run in file mutation runner",
+      "difficulty": "medium",
+      "task_dir": "tasks/C01_dry_run_flag",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "C02",
+      "tier": "C",
+      "type": "cli_agent",
+      "title": "Make shard allocation deterministic and duplicate-safe",
+      "difficulty": "hard",
+      "task_dir": "tasks/C02_deterministic_allocator",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    },
+    {
+      "task_id": "C03",
+      "tier": "C",
+      "type": "cli_agent",
+      "title": "Stream log parsing instead of full-file read",
+      "difficulty": "medium",
+      "task_dir": "tasks/C03_streaming_log_parser",
+      "prompt": "prompt.txt",
+      "seed_dir": "seed",
+      "public_test": "tests_public.py",
+      "hidden_test": "tests_hidden.py",
+      "stress_test": "tests_stress.py",
+      "reference_dir": "reference",
+      "scorer": "python_script",
+      "provenance": {
+        "origin": "curated_synthetic",
+        "created_at": "2026-04-09",
+        "contamination_safe_after": "2026-04-09"
+      }
+    }
+  ]
+}

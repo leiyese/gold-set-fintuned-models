@@ -1,0 +1,6 @@
+Implement `rolling_window_mean(values: list[float], window: int) -> list[float]`.
+
+Requirements:
+- Return mean for every contiguous full window.
+- Raise ValueError when window <= 0 or window > len(values).
+- Preserve floating precision (standard float division).

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "cache.py": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if capacity < 1:\n            raise ValueError(\"capacity must be >= 1\")\n        self.capacity = capacity\n        self.store = OrderedDict()\n\n    def get(self, key):\n        if key not in self.store:\n            return None\n        value = self.store.pop(key)\n        self.store[key] = value\n        return value\n\n    def put(self, key, value):\n        if key in self.store:\n            self.store.pop(key)\n        elif len(self.store) >= self.capacity:\n            self.store.popitem(last=False)\n        self.store[key] = value\n",
+    "service.py": "from cache import LRUCache\n\n_cache = LRUCache(capacity=2)\n\ndef fetch(key, loader):\n    value = _cache.get(key)\n    if value is not None:\n        return value\n    value = loader(key)\n    _cache.put(key, value)\n    return value\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "B03"
+}

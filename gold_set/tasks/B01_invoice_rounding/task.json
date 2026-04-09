@@ -1,0 +1,19 @@
+{
+  "task_id": "B01",
+  "tier": "B",
+  "type": "repo_patch",
+  "title": "Fix Decimal rounding in invoicing",
+  "difficulty": "medium",
+  "prompt": "prompt.txt",
+  "seed_dir": "seed",
+  "public_test": "tests_public.py",
+  "hidden_test": "tests_hidden.py",
+  "stress_test": "tests_stress.py",
+  "reference_dir": "reference",
+  "scorer": "python_script",
+  "provenance": {
+    "origin": "curated_synthetic",
+    "created_at": "2026-04-09",
+    "contamination_safe_after": "2026-04-09"
+  }
+}

@@ -1,0 +1,9 @@
+Implement `slugify(text: str) -> str`.
+
+Requirements:
+- Lowercase all letters.
+- Keep only ASCII letters and digits as-is.
+- Treat every non-ASCII-letter/digit character as a separator.
+- Collapse repeated separators into a single `-`.
+- Trim leading/trailing `-`.
+- Return empty string if no ASCII alphanumeric characters remain.

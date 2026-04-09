@@ -1,0 +1,7 @@
+{
+  "files": {
+    "solution.py": "import re\n\ndef slugify(text: str) -> str:\n    chars = []\n    for ch in text.lower():\n        if (\"a\" <= ch <= \"z\") or (\"0\" <= ch <= \"9\"):\n            chars.append(ch)\n        else:\n            chars.append(\"-\")\n    slug = \"\".join(chars)\n    slug = re.sub(r\"-+\", \"-\", slug).strip(\"-\")\n    return slug\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "A01"
+}

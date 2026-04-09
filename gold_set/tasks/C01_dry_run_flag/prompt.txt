@@ -1,0 +1,4 @@
+CLI-agent style task:
+- Search call chain from CLI arguments to writer.
+- Ensure `--dry-run` prevents writes and returns clear metadata.
+- Keep default behavior unchanged when dry_run=False.

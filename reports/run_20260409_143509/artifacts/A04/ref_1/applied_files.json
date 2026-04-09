@@ -1,0 +1,7 @@
+{
+  "files": {
+    "solution.py": "def _parse(v: str):\n    v = v.split(\"+\", 1)[0]\n    if \"-\" in v:\n        core, pre = v.split(\"-\", 1)\n        pre_parts = pre.split(\".\")\n    else:\n        core = v\n        pre_parts = []\n    major, minor, patch = [int(x) for x in core.split(\".\")]\n    return (major, minor, patch), pre_parts\n\ndef _cmp_pre(a_parts, b_parts):\n    if not a_parts and not b_parts:\n        return 0\n    if not a_parts:\n        return 1\n    if not b_parts:\n        return -1\n    for a, b in zip(a_parts, b_parts):\n        a_is_num = a.isdigit()\n        b_is_num = b.isdigit()\n        if a_is_num and b_is_num:\n            ai, bi = int(a), int(b)\n            if ai < bi:\n                return -1\n            if ai > bi:\n                return 1\n        elif a_is_num and not b_is_num:\n            return -1\n        elif not a_is_num and b_is_num:\n            return 1\n        else:\n            if a < b:\n                return -1\n            if a > b:\n                return 1\n    if len(a_parts) < len(b_parts):\n        return -1\n    if len(a_parts) > len(b_parts):\n        return 1\n    return 0\n\ndef semver_compare(a: str, b: str) -> int:\n    a_core, a_pre = _parse(a)\n    b_core, b_pre = _parse(b)\n    if a_core < b_core:\n        return -1\n    if a_core > b_core:\n        return 1\n    return _cmp_pre(a_pre, b_pre)\n"
+  },
+  "sample_id": "ref_1",
+  "task_id": "A04"
+}

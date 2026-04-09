@@ -1,0 +1,71 @@
+{
+  "by_tier": {
+    "A": {
+      "pass@1": 1.0,
+      "resolved_rate": 1.0,
+      "robust_rate": 1.0,
+      "tasks": 4
+    },
+    "B": {
+      "pass@1": 0.6666666666666666,
+      "resolved_rate": 0.6666666666666666,
+      "robust_rate": 1.0,
+      "tasks": 3
+    },
+    "C": {
+      "pass@1": 1.0,
+      "resolved_rate": 1.0,
+      "robust_rate": 1.0,
+      "tasks": 3
+    }
+  },
+  "correctness": {
+    "pass@1": 0.9,
+    "pass@k": {
+      "pass@1": 0.9,
+      "pass@3": null,
+      "pass@5": null
+    },
+    "resolved_rate": 0.9
+  },
+  "efficiency": {
+    "mean_cost_usd_per_solved_task": 0.0,
+    "mean_seconds_to_success": 1.0,
+    "mean_tokens_per_solved_task": 0,
+    "median_attempts_to_success": 1
+  },
+  "metadata": {
+    "config": {
+      "flake_repeats": 3,
+      "ks": [
+        1,
+        3,
+        5
+      ],
+      "max_samples_per_task": 5,
+      "quality_commands": {
+        "lint": null,
+        "typecheck": null
+      },
+      "random_seed": 42,
+      "timeout_seconds": 20
+    },
+    "manifest_path": "/Users/leiye/dev/finetune/gold-Set/gold_set/manifest.json",
+    "manifest_version": "0.1.0",
+    "run_id": "run_20260409_143313",
+    "submissions_path": "/var/folders/ws/qwb72h7d5bq8gn5bnw4hw33m0000gn/T/goldset_ref_zacxmtgm/reference_submissions.jsonl",
+    "timestamp_utc": "2026-04-09T12:33:14+00:00"
+  },
+  "output_quality": {
+    "lint_violations_total": 0,
+    "mean_rework_churn_lines_after_first_pass": 0,
+    "regression_count": 1,
+    "syntax_violations_total": 0,
+    "type_violations_total": 0
+  },
+  "robustness": {
+    "flake_rate_on_resolved": 0.0,
+    "robust_rate": 1.0
+  },
+  "task_count": 10
+}
